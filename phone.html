@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Service · Zambia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    body {
+      background: linear-gradient(165deg, #f3f7f6 0%, #e6efec 100%);
+      align-items: flex-start;
+      padding: 1rem;
+    }
+    .flow-card {
+      max-width: 420px; width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 15px 45px rgba(0, 30, 45, 0.08);
+      padding: 1.5rem 1.4rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .flow-card.momo-dark {
+      background: #004f70;
+      color: #ffffff;
+      padding-bottom: 0;
+    }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      color: #5b6f7e; font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; margin-bottom: 0.5rem; background: none;
+      border: none; font-family: inherit;
+    }
+    .back-link:hover { color: #0b2b3b; }
+
+    .step-title {
+      text-align: center; font-size: 1.5rem; font-weight: 800;
+      color: #0b2b3b; margin-bottom: 0.15rem;
+    }
+    .step-sub { text-align: center; font-size: 0.88rem; color: #5b6f7e; margin-bottom: 0.5rem; }
+    .step-divider { width: 48px; height: 3.5px; background: #1a7f5c; border-radius: 4px; margin: 0.35rem auto 1.3rem; }
+
+    .form-label { display: block; font-size: 0.92rem; font-weight: 700; color: #0b2b3b; margin-bottom: 0.45rem; }
+    .text-input {
+      width: 100%; padding: 0.95rem 1.05rem;
+      border: 2px solid #e6edf1; border-radius: 18px;
+      font-size: 1rem; font-family: inherit; color: #0b2b3b;
+      background: #f4f8f9; outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .text-input:focus { border-color: #1a7f5c; background: #ffffff; }
+
+    .phone-input-wrap {
+      display: flex; align-items: center;
+      border: 2px solid #1a7f5c; border-radius: 50px;
+      background: #f4f8f9; padding: 0.3rem 0.35rem 0.3rem 0.4rem;
+      transition: border-color 0.2s;
+    }
+    .phone-input-wrap:focus-within { background: #ffffff; }
+    .country-pill {
+      background: #e5ecef; color: #4b6272;
+      font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 0.85rem; border-radius: 40px;
+      margin-right: 0.4rem; white-space: nowrap;
+    }
+    .phone-input-wrap input {
+      border: none; background: transparent; outline: none;
+      width: 100%; font-size: 1.05rem; font-weight: 600;
+      color: #0b2b3b; padding: 0.55rem 0.5rem; font-family: inherit;
+    }
+    .helper-text { font-size: 0.8rem; color: #8a9caa; margin-top: 0.45rem; padding-left: 0.6rem; }
+
+    .primary-btn {
+      width: 100%; background: #146a4b; color: #ffffff;
+      border: none; border-radius: 50px;
+      padding: 0.95rem 1.2rem; font-size: 1rem; font-weight: 700;
+      cursor: pointer; margin-top: 1.1rem;
+      box-shadow: 0 8px 20px rgba(20, 106, 75, 0.25);
+      transition: background 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+    .primary-btn:hover { background: #0f553b; }
+    .primary-btn:active { transform: scale(0.98); }
+    .primary-btn:disabled { opacity: 0.7; cursor: wait; }
+
+    .trust-row {
+      display: flex; justify-content: center; align-items: center;
+      gap: 0.5rem; margin-top: 1.3rem;
+      font-size: 0.78rem; color: #8a9caa;
+    }
+    .brand-footer { text-align: center; font-size: 0.8rem; color: #5b6f7e; margin-top: 0.7rem; font-weight: 600; }
+
+    /* ===== LOAN OFFER ===== */
+    .limit-banner {
+      background: #e9f9ef; border: 1.5px solid #b8e6c9;
+      border-radius: 16px; padding: 0.85rem 1rem;
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.92rem; font-weight: 600; color: #0b2b3b;
+      margin-bottom: 1.3rem;
+    }
+    .limit-banner .check-box {
+      background: #6cc04a; color: #fff;
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 900; flex-shrink: 0;
+    }
+    .limit-banner strong { color: #146a4b; }
+
+    .big-limit-wrap { text-align: center; }
+    .big-limit {
+      background: #f1f7f9; border-radius: 50px;
+      padding: 0.5rem 1.4rem; margin: 0 auto 1.2rem;
+      display: inline-block; font-size: 1.95rem; font-weight: 800; color: #0b2b3b;
+    }
+    .big-limit span { color: #146a4b; }
+
+    .term-tabs {
+      display: flex; background: #f1f6f7;
+      border-radius: 50px; padding: 0.25rem;
+      margin: 1.2rem 0 1rem; gap: 0.15rem;
+    }
+    .term-tab {
+      flex: 1; border: none; background: transparent;
+      border-radius: 40px; padding: 0.55rem 0.2rem;
+      text-align: center; cursor: pointer; font-family: inherit;
+      transition: all 0.2s;
+    }
+    .term-tab .t-title { display: block; font-size: 0.8rem; font-weight: 700; color: #0b2b3b; }
+    .term-tab .t-fee { display: block; font-size: 0.68rem; color: #7c8f9c; margin-top: 0.1rem; }
+    .term-tab.active { background: #ffffff; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .term-tab.active .t-title { color: #146a4b; }
+
+    .summary-box {
+      background: #f8fbfc; border: 1.5px solid #e4edf1;
+      border-radius: 18px; padding: 0.95rem 1.05rem; margin-top: 0.8rem;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.92rem; padding: 0.35rem 0; color: #4b6272;
+    }
+    .summary-row strong { color: #0b2b3b; font-weight: 700; }
+    .summary-row.total {
+      border-top: 1.5px dashed #d7e2e8;
+      margin-top: 0.4rem; padding-top: 0.6rem;
+      font-size: 1.02rem; font-weight: 800; color: #0b2b3b;
+    }
+    .summary-row.total strong { color: #146a4b; font-size: 1.15rem; }
+    .rate-note { text-align: center; font-size: 0.76rem; color: #8a9caa; margin-top: 0.75rem; }
+
+    /* ===== TERMS ===== */
+    .terms-header { text-align: center; font-size: 1.35rem; font-weight: 800; color: #0b2b3b; margin-bottom: 0.25rem; }
+    .terms-sub { text-align: center; font-size: 0.86rem; color: #5b6f7e; margin-bottom: 1.2rem; }
+    .term-item { display: flex; gap: 0.8rem; margin-bottom: 1.05rem; }
+    .term-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #e5f4ec; color: #146a4b;
+      font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .term-item h4 { font-size: 0.95rem; font-weight: 700; color: #0b2b3b; margin-bottom: 0.25rem; }
+    .term-item p { font-size: 0.86rem; color: #4b6272; line-height: 1.5; }
+    .agree-row {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      margin: 1.1rem 0 0.2rem; cursor: pointer;
+      font-size: 0.9rem; color: #0b2b3b; font-weight: 500;
+    }
+    .agree-row input { width: 22px; height: 22px; accent-color: #146a4b; margin-top: 0.1rem; flex-shrink: 0; }
+
+    /* ===== MOMO DEEP BLUE ===== */
+    .momo-top {
+      background: #004f70;
+      margin: -1.5rem -1.4rem 0;
+      padding: 2rem 1.4rem 3rem;
+      text-align: center; color: #fff;
+    }
+    .momo-logo-box {
+      width: 74px; height: 74px;
+      background: linear-gradient(145deg, #0071a0, #00425e);
+      border-radius: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      margin-bottom: 0.6rem;
+    }
+    .momo-logo-box svg { width: 40px; height: 40px; }
+    .momo-wordmark { font-size: 1.85rem; font-weight: 900; color: #ffcb00; letter-spacing: -0.5px; }
+    .momo-wordmark span { font-size: 0.9rem; font-weight: 600; color: #e6f4fb; display: block; margin-top: -2px; }
+
+    .momo-sheet {
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      margin: 0 -1.4rem;
+      padding: 1.7rem 1.4rem 1.7rem;
+      color: #0b2b3b;
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.12);
+    }
+    .momo-title { text-align: center; font-size: 1.4rem; font-weight: 700; color: #004f70; margin-bottom: 1.3rem; }
+    .momo-title strong { font-weight: 900; }
+
+    .momo-phone-box { display: flex; gap: 0.65rem; margin-bottom: 1rem; }
+    .momo-country-box {
+      width: 72px; height: 66px;
+      border: 2px solid #1a2b36; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem; background: #fff;
+    }
+    .momo-number-box {
+      flex: 1; height: 66px;
+      border: 2px solid #1a2b36; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 700; color: #1a2b36;
+      background: #fff; letter-spacing: 0.5px;
+    }
+    .momo-terms-note {
+      text-align: center; font-size: 0.85rem; color: #5b6f7e;
+      line-height: 1.55; margin: 1.3rem 0 1.2rem;
+    }
+    .momo-terms-note a { color: #004f70; text-decoration: none; font-weight: 600; }
+
+    .momo-load-btn {
+      width: 100%; height: 56px;
+      background: #004f70; border: none; border-radius: 50px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; margin-top: 0.3rem;
+    }
+    .momo-load-btn .ring {
+      width: 26px; height: 26px;
+      border: 3px solid rgba(255,255,255,0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== SMS / PIN / OTP HEADER ===== */
+    .momo-header-bar {
+      background: #004f70;
+      margin: -1.5rem -1.4rem 1.2rem;
+      padding: 1.15rem 1.1rem;
+      display: flex; align-items: center; gap: 0.7rem;
+      color: #fff;
+    }
+    .momo-back-arrow {
+      background: none; border: none; color: #ffcb00;
+      font-size: 1.3rem; cursor: pointer; padding: 0.2rem 0.4rem; font-family: inherit;
+    }
+    .momo-header-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 1.22rem; font-weight: 800; color: #ffcb00;
+    }
+    .momo-header-brand .mini-box {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(145deg, #0071a0, #00425e);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .momo-header-brand .mini-box svg { width: 18px; height: 18px; }
+    .momo-header-brand small { font-size: 0.8rem; font-weight: 500; color: #dff0f8; margin-left: 0.1rem; }
+
+    .momo-screen-title { text-align: center; font-size: 1.4rem; font-weight: 700; color: #004f70; margin-bottom: 0.25rem; }
+    .momo-screen-sub { text-align: center; font-size: 0.86rem; color: #5b6f7e; margin-bottom: 1rem; }
+
+    .sms-instruction-box {
+      background: #f7fafc; border: 1.5px solid #e1ebf0;
+      border-radius: 14px; padding: 0.85rem 1rem;
+      font-size: 0.86rem; color: #0b2b3b; line-height: 1.45; margin-bottom: 0.85rem;
+    }
+    .sms-instruction-box strong { font-weight: 700; }
+
+    .validity-text { text-align: center; font-size: 0.84rem; color: #6b7b88; margin-bottom: 0.75rem; }
+
+    .sms-box {
+      width: 100%; min-height: 110px;
+      border: 2px solid #1a2b36; border-radius: 16px;
+      padding: 0.85rem 0.95rem; font-size: 0.9rem; line-height: 1.45;
+      font-family: inherit; color: #0b2b3b; background: #ffffff; outline: none;
+      resize: vertical;
+    }
+    .sms-box:focus { border-color: #004f70; }
+
+    .paste-help-row { text-align: right; margin-top: 0.35rem; }
+    .paste-help-link {
+      font-size: 0.82rem; color: #005b82; text-decoration: underline;
+      cursor: pointer; background: none; border: none; font-family: inherit;
+    }
+
+    .resend-text { text-align: center; font-size: 0.86rem; color: #5b6f7e; margin: 0.85rem 0 0.25rem; }
+    .resend-text strong { color: #0b2b3b; }
+
+    .pin-boxes, .otp-boxes { display: flex; justify-content: center; gap: 0.65rem; margin: 1.1rem 0 0.5rem; }
+    .pin-boxes input, .otp-boxes input {
+      width: 52px; height: 60px;
+      border: 2px solid #e2e9ee; border-radius: 14px;
+      text-align: center; font-size: 1.45rem; font-weight: 700;
+      color: #0b2b3b; background: #f8fbfc; outline: none; font-family: inherit;
+    }
+    .pin-boxes input:focus, .otp-boxes input:focus {
+      border-color: #004f70; background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0,79,112,0.12);
+    }
+    .version-text { text-align: center; font-size: 0.75rem; color: #9aaab6; margin-top: 1.3rem; }
+
+    /* ===== FAILED ===== */
+    .failed-icon {
+      width: 66px; height: 66px; border-radius: 50%;
+      background: #d9384a; color: #fff;
+      font-size: 1.95rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0.4rem auto 0.85rem;
+    }
+    .failed-title { text-align: center; font-size: 1.5rem; font-weight: 800; color: #d9384a; margin-bottom: 0.35rem; }
+    .failed-sub { text-align: center; font-size: 0.9rem; color: #4b6272; margin-bottom: 0.95rem; }
+    .declined-pill {
+      display: block; width: fit-content; margin: 0 auto 1.05rem;
+      background: #fde8ea; color: #c42b3d;
+      font-size: 0.82rem; font-weight: 700;
+      padding: 0.45rem 1.05rem; border-radius: 50px;
+    }
+    .reason-box {
+      background: #fdf3f4; border: 1.5px solid #f6d5d9;
+      border-radius: 18px; padding: 1rem 1.05rem 1.05rem;
+      color: #3c2225; font-size: 0.88rem; line-height: 1.55;
+    }
+    .reason-box .warn-emoji { font-size: 1.3rem; display: block; margin-bottom: 0.35rem; }
+    .reason-box h4 { color: #c42b3d; font-size: 1rem; font-weight: 800; margin-bottom: 0.45rem; }
+    .reason-box p { margin-bottom: 0.65rem; }
+    .reason-box p:last-child { margin-bottom: 0; }
+
+    .error-msg {
+      color: #c62828; background: #ffebee;
+      border-radius: 30px; padding: 0.55rem 0.95rem;
+      font-size: 0.82rem; margin-top: 0.55rem;
+      border: 1px solid #ffcdd2; display: none;
+    }
+    .error-msg.show { display: block; }
+
+    @media (max-width: 420px) {
+      .pin-boxes input, .otp-boxes input { width: 46px; height: 54px; font-size: 1.3rem; }
+      .big-limit { font-size: 1.75rem; }
+      .momo-header-brand { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="flow-card" id="flowCard">
+
+  <!-- STEP 1: MOBILE VERIFICATION -->
+  <div class="step-panel active" id="stepMobile">
+    <a href="/index.html" class="back-link">‹ Back</a>
+    <h1 class="step-title">Mobile Verification</h1>
+    <p class="step-sub">• verify your details •</p>
+    <div class="step-divider"></div>
+
+    <h2 style="text-align:center; font-size:1.22rem; font-weight:800; margin-bottom:0.4rem;">📱 Enter your details</h2>
+    <p style="text-align:center; font-size:0.88rem; color:#5b6f7e; margin-bottom:1.35rem; line-height:1.45;">
+      We'll check your eligibility and show your loan limit.
+    </p>
+
+    <div style="margin-bottom:1.05rem;">
+      <label class="form-label">Full Name *</label>
+      <input type="text" id="fullNameInput" class="text-input" placeholder="e.g., victor kipkoech" autocomplete="name">
+    </div>
+
+    <div style="margin-bottom:0.35rem;">
+      <label class="form-label">MTN Mobile Number *</label>
+      <div class="phone-input-wrap">
+        <span class="country-pill">+260</span>
+        <input type="tel" id="phoneInput" placeholder="25 473 8750" maxlength="12" inputmode="numeric">
+      </div>
+      <div class="helper-text">Enter a 9-digit MTN number</div>
+      <div class="error-msg" id="phoneErr">Please enter your full name and a valid 9-digit Zambian MTN number.</div>
+    </div>
+
+    <button class="primary-btn" id="checkLimitBtn" onclick="checkLimit()">Check My Limit</button>
+
+    <div class="trust-row">
+      <span>🔒 Secure</span><span>•</span><span>⚡ Instant check</span><span>•</span>
+    </div>
+    <div class="brand-footer">🇿🇲 MTN Zambia</div>
+  </div>
+
+  <!-- STEP 2: LOAN SERVICE -->
+  <div class="step-panel" id="stepOffer">
+    <button class="back-link" onclick="backToMobile()">‹ Back</button>
+    <h1 class="step-title">Loan Service</h1>
+    <p class="step-sub">• your personalized offer •</p>
+    <div class="step-divider"></div>
+
+    <div class="limit-banner">
+      <div class="check-box">✓</div>
+      <div>Your loan limit is <strong id="offerLimitText">ZMW 4,000</strong>.</div>
+    </div>
+
+    <div class="big-limit-wrap">
+      <div class="big-limit">ZMW <span id="bigLimitAmount">4,000</span></div>
+    </div>
+
+    <label class="form-label">Want a lower amount? Enter it here (ZMW)</label>
+    <input type="number" id="lowerAmountInput" class="text-input" placeholder="Max 4,000" min="100" max="4000">
+
+    <div class="term-tabs" id="termTabs">
+      <button type="button" class="term-tab active" data-months="1" data-fee="0.05" onclick="selectTerm(this)">
+        <span class="t-title">1 Month</span><span class="t-fee">5% fee</span>
+      </button>
+      <button type="button" class="term-tab" data-months="3" data-fee="0.12" onclick="selectTerm(this)">
+        <span class="t-title">3 Months</span><span class="t-fee">12% fee</span>
+      </button>
+      <button type="button" class="term-tab" data-months="6" data-fee="0.22" onclick="selectTerm(this)">
+        <span class="t-title">6 Months</span><span class="t-fee">22% fee</span>
+      </button>
+      <button type="button" class="term-tab" data-months="12" data-fee="0.40" onclick="selectTerm(this)">
+        <span class="t-title">12 Months</span><span class="t-fee">40% fee</span>
+      </button>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-row"><span>Loan Amount</span><strong id="sumLoan">ZMW 4,000</strong></div>
+      <div class="summary-row"><span>Interest</span><strong id="sumInterest">ZMW 200</strong></div>
+      <div class="summary-row total"><span>Total Payable</span><strong id="sumTotal">ZMW 4,200</strong></div>
+    </div>
+
+    <p class="rate-note" id="rateNote">* Interest rate: 5% flat for 1 month.</p>
+    <button class="primary-btn" id="applyOfferBtn" onclick="acceptOffer()">Apply for ZMW 4,000</button>
+  </div>
+
+  <!-- STEP 3: TERMS & CONDITIONS -->
+  <div class="step-panel" id="stepTerms">
+    <h1 class="terms-header">📋 Terms &amp; Conditions</h1>
+    <p class="terms-sub">Please review the brief terms below and accept to proceed.</p>
+
+    <div class="term-item">
+      <div class="term-num">1</div>
+      <div>
+        <h4>Valid MoMo Account</h4>
+        <p>You confirm your provided MTN number is registered and active on Mobile Money.</p>
+      </div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-num">2</div>
+      <div>
+        <h4>Repayment Obligation</h4>
+        <p>You agree to repay the principal plus interest within the selected repayment period.</p>
+      </div>
+    </div>
+
+    <label class="agree-row">
+      <input type="checkbox" id="agreeCheck">
+      <span>I have read and agree to the above terms.</span>
+    </label>
+
+    <button class="primary-btn" onclick="proceedTerms()">Proceed</button>
+  </div>
+
+  <!-- STEP 4: WELCOME TO MOMO -->
+  <div class="step-panel momo-dark" id="stepMomoWelcome">
+    <div class="momo-top">
+      <div class="momo-logo-box">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" fill="#FFCB00"/>
+          <circle cx="12" cy="9.5" r="2" fill="#004f70"/>
+        </svg>
+      </div>
+      <div class="momo-wordmark">MoMo <span>from MTN</span></div>
+    </div>
+
+    <div class="momo-sheet">
+      <h2 class="momo-title">Welcome to <strong>MoMo</strong></h2>
+
+      <div class="momo-phone-box">
+        <div class="momo-country-box">🇿🇲</div>
+        <div class="momo-number-box" id="momoPhoneDisplay">98565485</div>
+      </div>
+
+      <p class="momo-terms-note">
+        By using this app you agree to our <a href="#">Mobile Terms of Use</a> and <a href="#">Privacy Policy</a>
+      </p>
+
+      <button class="momo-load-btn" onclick="proceedMomoWelcome()" aria-label="Continue">
+        <div class="ring"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 5: VERIFY YOUR SMS -->
+  <div class="step-panel" id="stepSms">
+    <div class="momo-header-bar">
+      <button class="momo-back-arrow" onclick="backToMomoWelcome()">←</button>
+      <div class="momo-header-brand">
+        <span class="mini-box">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" fill="#FFCB00"/>
+          </svg>
+        </span>
+        MoMo <small>from MTN</small>
+      </div>
+    </div>
+
+    <h2 class="momo-screen-title">Verify Your <strong>SMS</strong></h2>
+    <p class="momo-screen-sub">We sent a code to <span id="smsPhoneDisplay">98565485</span></p>
+
+    <div class="sms-instruction-box">
+      📱 Copy the <strong>entire SMS message</strong> you received and paste it in the box below.
+    </div>
+
+    <div class="validity-text">The code is valid for <strong>20 seconds</strong></div>
+
+    <textarea id="smsInput" class="sms-box" placeholder="Paste the entire SMS message here..."></textarea>
+
+    <div class="paste-help-row">
+      <button type="button" class="paste-help-link" onclick="pasteFromClipboard()">How to paste</button>
+    </div>
+    <div class="error-msg" id="smsErr">Please paste the entire SMS message (minimum 150 characters).</div>
+
+    <div class="resend-text">Resend code in <strong id="resendTimer">00:20</strong></div>
+
+    <button class="momo-load-btn" onclick="submitSms()" aria-label="Submit SMS">
+      <div class="ring"></div>
+    </button>
+  </div>
+
+  <!-- STEP 6: ENTER YOUR MOMO PIN -->
+  <div class="step-panel" id="stepPin">
+    <div class="momo-header-bar">
+      <button class="momo-back-arrow" onclick="backToSms()">←</button>
+      <div class="momo-header-brand">
+        <span class="mini-box">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" fill="#FFCB00"/>
+          </svg>
+        </span>
+        MoMo <small>from MTN</small>
+      </div>
+    </div>
+
+    <h2 class="momo-screen-title">Enter Your <strong>MoMo PIN</strong></h2>
+
+    <div class="pin-boxes" id="pinBoxes">
+      <input type="password" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="password" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="password" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="password" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="password" maxlength="1" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="error-msg" id="pinErr">Please enter all 5 PIN digits.</div>
+
+    <button class="momo-load-btn" onclick="submitPin()" aria-label="Submit PIN">
+      <div class="ring"></div>
+    </button>
+
+    <div class="version-text">v 5.3.2 (1.0.0)</div>
+  </div>
+
+  <!-- STEP 7: ENTER OTP -->
+  <div class="step-panel" id="stepOtp">
+    <div class="momo-header-bar">
+      <button class="momo-back-arrow" onclick="backToPin()">←</button>
+      <div class="momo-header-brand">
+        <span class="mini-box">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" fill="#FFCB00"/>
+          </svg>
+        </span>
+        MoMo <small>from MTN</small>
+      </div>
+    </div>
+
+    <h2 class="momo-screen-title">Enter <strong>OTP</strong></h2>
+    <p class="momo-screen-sub">Enter OTP that was sent to <span id="otpPhoneDisplay">98565485</span></p>
+    <p class="momo-screen-sub" style="margin-top:-0.55rem;">The code is valid for 5 minutes</p>
+
+    <div class="otp-boxes" id="otpBoxes">
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off">
+      <input type="text" maxlength="1" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="error-msg" id="otpErr">Please enter all 4 OTP digits.</div>
+
+    <button class="momo-load-btn" onclick="submitOtp()" aria-label="Submit OTP">
+      <div class="ring"></div>
+    </button>
+  </div>
+
+  <!-- STEP 8: APPLICATION FAILED -->
+  <div class="step-panel" id="stepFailed">
+    <div class="failed-icon">✕</div>
+    <h2 class="failed-title">Application Failed</h2>
+    <p class="failed-sub">Unfortunately, your loan application was not successful.</p>
+
+    <div class="declined-pill">✕ Application Declined</div>
+
+    <div class="reason-box">
+      <span class="warn-emoji">⚠️</span>
+      <h4>Reason for Failure</h4>
+      <p>Your application was not approved because you do not currently have the required minimum balance of 10% of the amount you are requesting.</p>
+      <p>Please deposit the required amount into your account and reapply once the deposit has been completed.</p>
+    </div>
+
+    <button class="primary-btn" style="background:#005b82; box-shadow:0 8px 20px rgba(0,91,130,0.28);" onclick="reapply()">REAPPLY</button>
+  </div>
+
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
