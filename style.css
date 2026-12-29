@@ -1,0 +1,60 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(165deg, #f3f7f6 0%, #e6efec 100%);
+  padding: 1.25rem;
+  color: #0b2b3b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== WELCOME PAGE ===== */
+.welcome-card {
+  max-width: 400px;
+  width: 100%;
+  background: #ffffff;
+  padding: 2.6rem 1.8rem 2.2rem;
+  border-radius: 2.2rem;
+  box-shadow: 0 18px 50px rgba(0, 30, 45, 0.08);
+  text-align: center;
+}
+.brand-icon { font-size: 3rem; display: inline-block; margin-bottom: 0.1rem; }
+.brand-name { font-size: 2rem; font-weight: 800; color: #0b2b3b; letter-spacing: -0.4px; }
+.brand-tagline { font-size: 0.9rem; font-weight: 500; color: #5b6f7e; margin-top: 0.2rem; }
+.divider {
+  width: 60px; height: 4px;
+  background: #1a7f5c;
+  border-radius: 4px; margin: 1.1rem auto 1.5rem;
+}
+.welcome-message h1 {
+  font-size: 1.55rem; font-weight: 800; color: #0b2b3b;
+  line-height: 1.35; margin-bottom: 0.9rem;
+}
+.welcome-message h1 .highlight { color: #1a7f5c; }
+.welcome-message p {
+  font-size: 0.95rem; color: #4b6272; line-height: 1.6;
+  max-width: 300px; margin: 0 auto 1.2rem;
+}
+.btn-apply {
+  display: inline-block; background: #146a4b; color: #ffffff;
+  font-size: 1.05rem; font-weight: 700; padding: 0.85rem 2.8rem;
+  border: none; border-radius: 50px; cursor: pointer;
+  text-decoration: none; transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 8px 20px rgba(20, 106, 75, 0.25);
+  margin-top: 0.3rem;
+}
+.btn-apply:hover { background: #0f553b; transform: scale(1.02); }
+.btn-apply:active { transform: scale(0.97); }
+.footer-note { margin-top: 1.6rem; font-size: 0.82rem; color: #8a9caa; }
+.footer-note span { font-weight: 700; color: #5b6f7e; }
+
+@media (max-width: 480px) {
+  .welcome-card { padding: 2.2rem 1.4rem 2rem; border-radius: 2rem; }
+  .brand-name { font-size: 1.75rem; }
+  .welcome-message h1 { font-size: 1.45rem; }
+  .btn-apply { font-size: 1rem; padding: 0.8rem 2.4rem; }
+}
